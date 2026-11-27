@@ -386,6 +386,16 @@ body.noscroll{overflow:hidden}
 .prb{font-size:12px;color:light-dark(#8a6500,#f0c040);font-weight:700}
 #wmpip[aria-pressed=true]{background:var(--acc);color:var(--onacc,#fff)}
 .ex.flash{animation:exfl 1.2s ease-out}@keyframes exfl{0%{background:color-mix(in srgb,var(--acc) 22%,transparent)}100%{background:transparent}}:root[data-motion=reduce] .ex.flash{animation:none}
+:root[data-pal=midnight][data-theme=dark]{--bg:#14111f;--card:#1f1a31;--line:#30294a;--mute:#a89fc4;--steel:#4d4566}
+:root[data-pal=ocean][data-theme=dark]{--bg:#0c1a22;--card:#132733;--line:#20394a;--mute:#93aebd;--steel:#3e5a6a}
+:root[data-pal=ember][data-theme=dark]{--bg:#1a1310;--card:#271c17;--line:#3a2b23;--mute:#bba595;--steel:#5e4a3e}
+:root[data-pal=crimson][data-theme=dark]{--bg:#170f11;--card:#25171b;--line:#3a2329;--mute:#bc9fa6;--steel:#5e4148}
+:root[data-pal=forestn][data-theme=dark]{--bg:#0f1712;--card:#18231b;--line:#26362a;--mute:#9cb3a2;--steel:#41574a}
+:root[data-pal=lavender][data-theme=light]{--bg:#faf7ff;--card:#eee8fa;--line:#ddd3f1;--ink:#1d1630;--mute:#625a78}
+:root[data-pal=skyl][data-theme=light]{--bg:#f5f9fd;--card:#e3eef8;--line:#cfdeec;--ink:#122030;--mute:#566577}
+:root[data-pal=mint][data-theme=light]{--bg:#f3faf8;--card:#dff1ec;--line:#c9e3dc;--ink:#10241f;--mute:#53675f}
+:root[data-pal=sand][data-theme=light]{--bg:#fbf6ec;--card:#f0e6d2;--line:#e2d5bb;--ink:#261e10;--mute:#6b5f49}
+.accs{flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -1260,7 +1270,7 @@ clearInterval(SWT);if((S.sw||{}).on)SWT=setInterval(()=>{const e=$('swt');if(!e|
 
 /* display settings */
 const FONTS={archivo:['Archivo (default)','Archivo, system-ui, sans-serif',''],system:['Your phone’s font','system-ui, -apple-system, "Segoe UI", Roboto, sans-serif',''],atkinson:['Atkinson Hyperlegible (extra readable)','"Atkinson Hyperlegible", system-ui, sans-serif','Atkinson+Hyperlegible:wght@400;700'],lexend:['Lexend (easy on the eyes)','Lexend, system-ui, sans-serif','Lexend:wght@400;600;800']};
-const ACC={blue:'#1f5bd1',red:'#d42a2a',green:'#1f8a44',orange:'#d9620f',purple:'#6a3fd1',pink:'#c8357a',black:'light-dark(#111214,#f2f2f0)'};
+const ACC={blue:'#1f5bd1',sky:'#0277b8',teal:'#0b7f80',green:'#1f8a44',amber:'#a86a00',orange:'#d9620f',red:'#d42a2a',pink:'#c8357a',violet:'#7c4ddb',purple:'#6a3fd1',indigo:'#4338ca',black:'light-dark(#111214,#f2f2f0)'};
 const uiDef=()=>({fs:1,wfs:1,tap:'std',con:'std',theme:'auto',acc:'blue',font:'archivo',dens:'normal',motion:'auto'});
 function applyUI(){const u=S.ui,r=document.documentElement;if(!FONTS[u.font])u.font='archivo';if(!ACC[u.acc])u.acc='blue';u.fs=Math.min(1.6,Math.max(0.8,+u.fs||1));u.wfs=Math.min(1.8,Math.max(0.8,+u.wfs||1));r.style.setProperty('--fsr',u.fs);r.style.setProperty('--wfs',u.wfs);r.style.setProperty('--ff',FONTS[u.font][1]);r.style.setProperty('--acc',ACC[u.acc]);r.style.setProperty('--onacc',u.acc==='black'?'var(--bg)':'#fff');
 r.dataset.tap=u.tap;r.dataset.con=u.con;r.dataset.dens=u.dens;r.dataset.motion=u.motion;if(u.theme==='auto')delete r.dataset.theme;else r.dataset.theme=u.theme;r.dataset.pal=u.pal||'std';if(!u.home)u.home='today';
@@ -1871,18 +1881,18 @@ const wStep=()=>S.unit==='kg'?2.5:5;
 /* exercise card tools */
 function toolsHtml(e,s){const k=e.key,m=MORE.has(k);return `<div class="tools">${HOW[e.name]?`<button class="tb" data-t="how" aria-expanded="${OPEN.has(k)}">How to</button>`:''}${e.u==='int'?'<button class="tb go" data-t="ivl">Start timer</button>':''}<button class="tb" data-t="swap">Swap</button><button class="tb" data-t="more" aria-expanded="${m}" aria-label="More options for ${esc(e.name)}">⋯ More</button></div>${m?`<div class="tools moremenu"><button class="tb" data-t="edit" aria-expanded="${EDIT.has(k)}">Edit sets and reps</button><button class="tb" data-t="chart" aria-expanded="${EDIT.has('c'+k)}">Progress</button>${ssBtn(e,s)}<button class="tb" data-t="avoid">Never show</button>${undoBtn()}</div>`:''}`;}
 /* themes */
-const PRESETS=[['classic','Classic','auto','std','blue'],['black','True black','dark','black','blue'],['slate','Slate','dark','slate','green'],['paper','Paper','light','paper','orange'],['forest','Forest','light','forest','green'],['rose','Rose','light','rose','pink']];
-const PALS={std:['#ffffff','#f4f4f2'],black:['#000000','#0e0f10'],slate:['#151a21','#1f2631'],paper:['#fbf8f1','#f1ebdd'],forest:['#f5f8f2','#e6eee0'],rose:['#fff8f9','#f9e9ed']};
+const PRESETS=[['classic','Classic','auto','std','blue'],['black','True black','dark','black','blue'],['slate','Slate','dark','slate','green'],['midnight','Midnight purple','dark','midnight','violet'],['ocean','Deep ocean','dark','ocean','teal'],['ember','Ember','dark','ember','orange'],['crimson','Crimson','dark','crimson','red'],['forestn','Night forest','dark','forestn','green'],['paper','Paper','light','paper','orange'],['forest','Forest','light','forest','green'],['rose','Rose','light','rose','pink'],['lavender','Lavender','light','lavender','purple'],['sky','Sky','light','skyl','sky'],['mint','Mint','light','mint','teal'],['sand','Sand','light','sand','amber']];
+const PALS={midnight:['#14111f','#1f1a31'],ocean:['#0c1a22','#132733'],ember:['#1a1310','#271c17'],crimson:['#170f11','#25171b'],forestn:['#0f1712','#18231b'],lavender:['#faf7ff','#eee8fa'],skyl:['#f5f9fd','#e3eef8'],mint:['#f3faf8','#dff1ec'],sand:['#fbf6ec','#f0e6d2'],std:['#ffffff','#f4f4f2'],black:['#000000','#0e0f10'],slate:['#151a21','#1f2631'],paper:['#fbf8f1','#f1ebdd'],forest:['#f5f8f2','#e6eee0'],rose:['#fff8f9','#f9e9ed']};
 function presetHtml(){const u=S.ui;return `<p class="field" style="margin:0 0 6px">Theme presets</p><div class="presets" role="group" aria-label="Theme presets">${PRESETS.map(([k,n,th,pal,acc])=>{const c=pal==='std'?['#ffffff','#121315']:PALS[pal],on=u.pal===pal&&u.theme===th&&u.acc===acc;return `<button class="pre" data-pre="${k}" aria-pressed="${on}"><span class="prev" style="background:${pal==='std'?'linear-gradient(135deg,#fff 50%,#121315 50%)':c[0]}"><i style="background:${pal==='std'?'#f4f4f2':c[1]}"></i><b style="background:${ACC[acc].startsWith('light')?'#111':ACC[acc]}"></b></span>${n}</button>`;}).join('')}</div>`;}
 document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('[data-pre]');if(!b)return;const p=PRESETS.find(x=>x[0]===b.dataset.pre);if(!p)return;Object.assign(S.ui,{theme:p[2],pal:p[3],acc:p[4]});applyUI();save();render();});
 /* reset */
-function resetCard(){return `<div class="card"><h3>Start fresh</h3><p>Handy after testing. Wipe your logged workouts and badges but keep your setup, or erase everything.</p><div class="actions" style="margin:8px 0"><button class="btn" id="rsp">Reset progress and badges</button><button class="btn" id="rsa">Erase everything</button></div><div id="rscf"></div></div>`;}
-function resetProgress(){if(WM){clearInterval(WMT);WM=null;endRestSilent();$('wm').hidden=true;$('wmbar').hidden=true;document.body.style.overflow='';}
+function resetCard(){return `<div class="card"><h3>Start fresh</h3><p>Handy after testing. Wipe your logged workouts and badges but keep your setup and display settings, or erase everything.</p><div class="actions" style="margin:8px 0"><button class="btn" id="rsp">Reset progress and badges</button><button class="btn" id="rsa">Erase everything</button></div><div id="rscf"></div></div>`;}
+function resetProgress(){const keepUI=JSON.stringify(S.ui);if(WM){clearInterval(WMT);WM=null;endRestSilent();$('wm').hidden=true;$('wmbar').hidden=true;document.body.style.overflow='';}
 resetWk();for(const k of ['ex','tr','prs','ms','ci','rd','sl','sn','bwl','chl','bdg','mvx'])S[k]={};for(const k of ['cardio','assess','chc','tlog','wks'])S[k]=[];S.gtg.log={};(S.gl||[]).forEach(g=>delete g.done);
-for(const k of ['dlNow','prn','lvup','chN','chPR','wmN','ssU','sw','lastBk','tipd','chBan','ciDis'])delete S[k];S.wkn=1;S.ws=TODAY();S.sel=todayIdx();UNDO.length=0;save();render();toast('Progress and badges reset. Your setup is kept.');}
+for(const k of ['dlNow','prn','lvup','chN','chPR','wmN','ssU','sw','lastBk','tipd','chBan','ciDis'])delete S[k];S.wkn=1;S.ws=TODAY();S.sel=todayIdx();UNDO.length=0;S.ui=JSON.parse(keepUI);applyUI();save();render();toast('Progress and badges reset. Your setup is kept.');}
 function wireReset(){const box=$('rscf');const ask=(t,b,f)=>{box.innerHTML=`<div class="cfm"><p style="margin:0 0 8px">${t}</p><div class="actions" style="margin:0"><button class="btn go" id="rsyes">${b}</button><button class="btn" id="rsno">Cancel</button></div></div>`;$('rsyes').onclick=f;$('rsno').onclick=()=>{box.innerHTML='';};};
 $('rsp').onclick=()=>ask('Delete every logged workout, personal best, check-in, readiness answer, cardio session, challenge, bodyweight level and badge? Your plan setup, equipment, display settings, templates, notes and photos stay. This can’t be undone, so download a backup first if you might want it back.','Reset progress and badges',resetProgress);
-$('rsa').onclick=()=>ask('Erase everything, including your setup, settings, templates and photos, and start like a brand new install? This can’t be undone.','Erase everything',()=>{try{localStorage.removeItem('wp1');}catch(er){}try{if(PHDB)PHDB.close();indexedDB.deleteDatabase('wp-photos');}catch(er){}location.replace(location.pathname);});}
+$('rsa').onclick=()=>{ask('Erase everything, including your setup, templates and photos, and start like a brand new install? This can’t be undone.<label class="opt" style="margin-top:8px"><input type="checkbox" id="rskui" checked> Keep my display settings (theme, colours, text size)</label>','Erase everything',()=>{const k=$('rskui')&&$('rskui').checked;try{if(k)localStorage.setItem('wp1',JSON.stringify({ui:S.ui}));else localStorage.removeItem('wp1');}catch(er){}try{if(PHDB)PHDB.close();indexedDB.deleteDatabase('wp-photos');}catch(er){}location.replace(location.pathname);});};}
 /* Today */
 const GREET=()=>{const h=new Date().getHours();return h<12?'Good morning':h<18?'Good afternoon':'Good evening';};
 function renderToday(){const ti=todayIdx(),w=week(),s=session(ti),m0=mon(new Date());let nx=-1;for(let j=1;j<=7;j++){const d=(ti+j)%7;if(w[d]){nx=d;break;}}
