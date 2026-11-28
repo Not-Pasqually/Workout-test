@@ -1,33 +1,14 @@
-WORKOUT PLANNER: PUT IT ON YOUR PHONE
-
 What's in this folder
   index.html               the app
   manifest.webmanifest     tells your phone its name and icon
   sw.js                    lets it work offline
   icon-*.png               home screen icons
 
-Why it needs a web address
-  Phones only let a web page install and work offline when it comes from a
-  secure (https) web address. Opening index.html straight from your files
-  works, but it won't install or work offline.
-
-Step 1: put the folder online (free, about 5 minutes)
-  Upload this whole folder, with all files together, to any free static
-  web host, for example:
-    - Netlify (drag and drop the folder onto its deploy page)
-    - GitHub Pages
-    - Cloudflare Pages
-  You'll get an https link. Only people with the link can find it, and your
-  workout data never goes to the host. It stays on your phone.
-
-Step 2: install it
+install it
   iPhone or iPad: open the link in Safari, tap Share, then "Add to Home Screen".
   Android: open the link in Chrome, tap the menu, then "Install app"
            (or use the Install app button in the app's Settings tab).
 
-Step 3: protect your data
-  Open the app from your home screen, go to Settings, and tap
-  "Protect my data" if it shows. Then tap "Download backup file" now and then.
 
 Good to know
   - Everything saves on your phone automatically, every time you tap.
