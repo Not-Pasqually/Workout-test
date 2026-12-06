@@ -122,7 +122,7 @@ body{padding-bottom:96px}
 .day.dsrc,#svg g.dsrc{opacity:.35}.day.dtgt{outline:2px solid var(--acc);outline-offset:1px}#svg g.dtgt{filter:drop-shadow(0 0 5px var(--acc))}#svg g[data-d]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .day strong.two{font-size:calc(10.5px*var(--fs,1));line-height:1.15;white-space:normal}
 .cmbh{margin:14px 0 4px;font-weight:700;font-size:calc(12.5px*var(--fs,1));letter-spacing:.03em;text-transform:uppercase;color:var(--mute)}
-.mixr{margin:8px 0 0}
+.mixr{margin:12px 0 18px}.mixr+.tcw{margin-top:0}
 .mxd button{display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1.1}.mxd small{font-size:10px;font-weight:500;opacity:.75}
 
 @media(max-width:420px){.restbar{gap:6px;padding-left:10px;padding-right:10px}.restbar .tb{padding-left:10px;padding-right:10px}.restbar #rt{min-width:62px;font-size:calc(26px*var(--fs,1))}}
@@ -1518,7 +1518,7 @@ function mixApply(from,to,mode,fit){if(dayBusy(from)||dayBusy(to)){toast('That d
 function mixBanner(){return(S.mvs||[]).some(m=>m.wk===S.wkn)?`<div class="banner"><span>You rearranged this week’s days.</span><button class="tb" data-mixreset="1">Put the week back</button></div>`:'';}
 function dmxHtml(d,s){const w=week()[d];if(!w)return '';let h=`<div class="mixr"><button class="tb sm" data-mixgo="${d}">Move, swap or combine this day</button></div>`;
  if(w.x){const presets=[...new Set([30,45,60,75,90].concat(w.fit?[w.fit]:[]))].sort((a,b)=>a-b);
-  h+=`<div class="tcw"><span class="small" style="margin:0">Length of this combined day</span><div class="seg" role="group" aria-label="Length of this combined day"><button data-cfit="0" aria-pressed="${!w.fit}">Both in full (about ${s.full} min)</button>${presets.map(m=>`<button data-cfit="${m}" aria-pressed="${w.fit===m}">Fit in ${m} min</button>`).join('')}<button data-cfit="custom">Other…</button></div></div>${w.fit?`<p class="small" style="margin:6px 0 0">${s.over?'The closest it can get is about '+s.mins+' minutes.':'Trimmed to about '+s.mins+' minutes. Main lifts stay, extra sets and accessories go first.'}</p>`:''}<div class="mixr"><button class="tb sm" data-cunmix="${d}">Split them apart again</button></div>`;}
+  h+=`<div class="tcw"><span class="small" style="margin:0">Length of this combined day</span><div class="seg" role="group" aria-label="Length of this combined day"><button data-cfit="0" aria-pressed="${!w.fit}">Both in full (about ${s.full} min)</button>${presets.map(m=>`<button data-cfit="${m}" aria-pressed="${w.fit===m}">Fit in ${m} min</button>`).join('')}<button data-cfit="custom">Other…</button></div></div>${w.fit?`<p class="small" style="margin:0 0 6px">${s.over?'The closest it can get is about '+s.mins+' minutes.':'Trimmed to about '+s.mins+' minutes. Main lifts stay, extra sets and accessories go first.'}</p>`:''}<div class="mixr"><button class="tb sm" data-cunmix="${d}">Split them apart again</button></div>`;}
  return h;}
 let DMX=null;
 function mixOpen(from,to){DMX={from,to:to==null?null:to,mode:null,fit:0,lim:false,fm:60};mxRender();}
